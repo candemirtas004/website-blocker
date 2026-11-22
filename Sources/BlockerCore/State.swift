@@ -8,6 +8,14 @@ public enum Rules {
     public static let maxPauseMinutes = 30
     public static let minReasonLength = 20
     public static let challengeLength = 120
+    /// While waiting out the cooldown, the remaining time is printed at every multiple of this.
+    public static let reminderInterval: TimeInterval = 5 * 60
+
+    /// The next remaining-time mark (a multiple of `reminderInterval`, or 0) below `remaining`.
+    public static func nextReminder(remaining: TimeInterval) -> TimeInterval {
+        guard remaining > 0 else { return 0 }
+        return max(0, ((remaining / reminderInterval).rounded(.up) - 1) * reminderInterval)
+    }
 }
 
 public enum Action: Codable, Equatable, Sendable {
@@ -15,11 +23,11 @@ public enum Action: Codable, Equatable, Sendable {
     case remove(domain: String)
     case uninstall
 
-    public var description: String {
+    public func describe(_ t: Localizer) -> String {
         switch self {
-        case .pause(let m): return "\(m) dk duraklatma"
-        case .remove(let d): return "\(d) sitesini listeden çıkarma"
-        case .uninstall: return "engelleyiciyi tamamen kaldırma"
+        case .pause(let m): return t(.actionPause, m)
+        case .remove(let d): return t(.actionRemove, d)
+        case .uninstall: return t(.actionUninstall)
         }
     }
 }
@@ -44,6 +52,7 @@ public struct State: Codable, Equatable, Sendable {
     public var domains: [String] = []
     public var pausedUntil: Date?
     public var pending: PendingRequest?
+    public var language: Language?
 
     public init() {}
 

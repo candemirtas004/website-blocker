@@ -94,3 +94,48 @@ struct FrictionTests {
         #expect(!(c.contains("0") || c.contains("O") || c.contains("l") || c.contains("1")))
     }
 }
+
+struct ReminderTests {
+    @Test func remindersFallOnFiveMinuteMarks() {
+        #expect(Rules.nextReminder(remaining: 20 * 60) == 15 * 60)
+        #expect(Rules.nextReminder(remaining: 15 * 60 - 1) == 10 * 60)
+        #expect(Rules.nextReminder(remaining: 4 * 60) == 0)
+        #expect(Rules.nextReminder(remaining: 0) == 0)
+    }
+}
+
+struct LocalizationTests {
+    func specifiers(_ s: String) -> [String] {
+        let regex = try! NSRegularExpression(pattern: "%(\\d\\$)?[@d]")
+        let ns = s as NSString
+        return regex.matches(in: s, range: NSRange(location: 0, length: ns.length))
+            .map { ns.substring(with: $0.range) }.sorted()
+    }
+
+    @Test func everyLanguageHasEveryKeyWithMatchingPlaceholders() {
+        for lang in Language.allCases {
+            let table = Strings.table[lang]!
+            for key in Key.allCases {
+                let value = try! #require(table[key], "\(lang) missing \(key)")
+                #expect(specifiers(value) == specifiers(Strings.en[key]!), "\(lang).\(key)")
+            }
+        }
+    }
+
+    @Test func formatsArguments() {
+        #expect(Localizer(.tr)(.added, "a.com") == "Eklendi: a.com")
+        #expect(Localizer(.en)(.blockedCount, 3) == "Blocked sites: 3")
+        #expect(Language(loose: "Türkçe") == .tr)
+        #expect(Language(loose: "DE") == .de)
+    }
+}
+
+struct StateCompatTests {
+    @Test func oldStateWithoutLanguageStillLoads() throws {
+        let path = NSTemporaryDirectory() + "wb-\(UUID().uuidString).json"
+        try #"{"domains":["a.com"]}"#.write(toFile: path, atomically: true, encoding: .utf8)
+        let s = StateStore.load(from: path)
+        #expect(s.domains == ["a.com"])
+        #expect(s.language == nil)
+    }
+}

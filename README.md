@@ -1,47 +1,57 @@
 # website-blocker
 
-Bilgisayar açılır açılmaz kendiliğinden çalışmaya başlayan, kapatması bilerek zorlaştırılmış bir macOS site engelleyici.
+**English** · [Türkçe](README.tr.md)
 
-## Ne yapar, nasıl çalışır
+A macOS website blocker that starts on its own when your Mac boots and is deliberately hard to turn off.
 
-- `blocker` komutu engellenecek siteleri bir listeye yazar (`/Library/Application Support/WebsiteBlocker/state.json`).
-- Siteler `/etc/hosts` dosyasıyla engellenir: her site `0.0.0.0` ve `::` adresine yönlendirilir. Bu yüzden engel bütün tarayıcılarda ve uygulamalarda geçerlidir.
-- `www.`, `m.` ve `mobile.` alt alan adları otomatik eklenir. `https://www.youtube.com/watch?v=...` yazsan bile `youtube.com` olarak kaydedilir.
-- Root olarak çalışan bir launchd servisi (`com.websiteblocker.daemon`) açılışta başlar, çökerse yeniden başlar ve her 30 saniyede `/etc/hosts` içindeki kendi bölümünü listeye göre yeniden yazar. Hosts dosyasını elle düzenlersen ya da durum dosyasını silersen birkaç saniye içinde eski hâline döner.
-- Hosts dosyasında yalnızca `# >>> website-blocker >>>` ile `# <<< website-blocker <<<` arasındaki bölüme dokunulur. Dosyanın geri kalanı olduğu gibi kalır.
+Available in English, Türkçe, Deutsch, Español, Français, Português, Italiano and Русский. You pick the language on first install.
 
-## Kurulum
+## What it does and how it works
 
-Gereken tek şey Xcode Command Line Tools (yoksa `xcode-select --install`).
+- The `blocker` command keeps a list of sites to block (`/Library/Application Support/WebsiteBlocker/state.json`).
+- Sites are blocked through `/etc/hosts`: each one points to `0.0.0.0` and `::`, so the block applies to every browser and app.
+- `www.`, `m.` and `mobile.` subdomains are added automatically. Typing `https://www.youtube.com/watch?v=...` saves `youtube.com`.
+- A launchd service running as root (`com.websiteblocker.daemon`) starts at boot, restarts if it crashes and rewrites its own section of `/etc/hosts` every 30 seconds. If you edit the hosts file by hand or delete the state file, it puts things back within seconds.
+- Only the part between `# >>> website-blocker >>>` and `# <<< website-blocker <<<` is touched. The rest of your hosts file is left alone.
+
+## Install
+
+You only need the Xcode Command Line Tools (`xcode-select --install` if you don't have them).
 
 ```bash
-cd "/Users/candemirtas/projects/random projects/website-blocker"
+git clone https://github.com/candemirtas004/website-blocker.git
 ```
 
 ```bash
-./scripts/install.sh
+cd website-blocker && ./scripts/install.sh
 ```
 
-Script projeyi derler, `blocker` komutunu `/usr/local/bin`'e kopyalar ve servisi kurar. Kurulumda bir kere admin şifresi ister. Site ekleme gibi komutlar da gerektiğinde kendiliğinden `sudo` ile çalışır.
+The script builds the project, copies `blocker` to `/usr/local/bin`, asks which language you want and installs the service. It asks for your admin password once. Commands that change things (like adding a site) re-run themselves with `sudo` when needed.
 
-## Komutlar
+To skip the language prompt: `sudo .build/release/blocker install --lang de`. To change it later: `blocker language` (or `blocker language tr`).
 
-| Komut | Ne yapar |
+Updating works the same way: pull and run `./scripts/install.sh` again. Your list and settings are kept.
+
+## Commands
+
+| Command | What it does |
 |---|---|
-| `blocker help` | Komut listesini gösterir (`-h`, `--help` ya da sadece `blocker` de olur) |
-| `blocker install` | Servisi kurar ve açılışta başlatır |
-| `blocker add <site> ...` | Site ekler, anında geçerli |
-| `blocker add --preset <ad>` | Hazır grubu ekler |
-| `blocker list` | Engellenen siteleri listeler |
-| `blocker presets` | Hazır grupları gösterir |
-| `blocker status` | Servis durumu, duraklatma ve bekleyen istek |
-| `blocker pause [dk]` | Geçici duraklatma isteği açar (varsayılan 15, en fazla 30 dk) |
-| `blocker remove <site>` | Siteyi listeden çıkarma isteği açar |
-| `blocker uninstall` | Her şeyi kaldırma isteği açar |
-| `blocker confirm` | Bekleyen isteği onaylar |
-| `blocker cancel` | Bekleyen isteği iptal eder (serbest) |
+| `blocker help` | Shows the command list (`-h`, `--help` or plain `blocker` also work) |
+| `blocker install` | Installs the service and starts it at boot |
+| `blocker language [code]` | Changes the language (`en`, `tr`, `de`, `es`, `fr`, `pt`, `it`, `ru`) |
+| `blocker add <site> ...` | Adds sites, takes effect immediately |
+| `blocker add --preset <name>` | Adds a preset group |
+| `blocker list` | Lists blocked sites |
+| `blocker presets` | Shows preset groups |
+| `blocker status` | Service state, pause, pending request and remaining time |
+| `blocker pause [min]` | Opens a temporary pause request (default 15, max 30 min) |
+| `blocker remove <site>` | Opens a request to remove a site |
+| `blocker uninstall` | Opens a request to remove everything |
+| `blocker wait` | Shows the countdown again for a pending request |
+| `blocker confirm` | Confirms the pending request |
+| `blocker cancel` | Cancels the pending request (free) |
 
-Örnekler:
+Examples:
 
 ```bash
 blocker add youtube.com instagram.com
@@ -51,39 +61,39 @@ blocker add youtube.com instagram.com
 blocker add --preset social
 ```
 
-## Hazır gruplar
+## Presets
 
-Hiçbiri otomatik eklenmez, `blocker add --preset <ad>` ile sen seçersin.
+None are added automatically. You choose with `blocker add --preset <name>`.
 
-- `social` (Sosyal medya): instagram.com, facebook.com, x.com, twitter.com, tiktok.com, reddit.com, snapchat.com, threads.net, linkedin.com
-- `video` (Video): youtube.com, youtu.be, twitch.tv, netflix.com, primevideo.com, disneyplus.com, kick.com
-- `news` (Haber): news.google.com, hurriyet.com.tr, sozcu.com.tr, milliyet.com.tr, sabah.com.tr, ntv.com.tr, bbc.com, cnn.com
-- `forums` (Forum): eksisozluk.com, news.ycombinator.com, donanimhaber.com, technopat.net
+- `social`: instagram.com, facebook.com, x.com, twitter.com, tiktok.com, reddit.com, snapchat.com, threads.net, linkedin.com
+- `video`: youtube.com, youtu.be, twitch.tv, netflix.com, primevideo.com, disneyplus.com, kick.com
+- `news`: news.google.com, hurriyet.com.tr, sozcu.com.tr, milliyet.com.tr, sabah.com.tr, ntv.com.tr, bbc.com, cnn.com, nytimes.com, theguardian.com
+- `forums`: eksisozluk.com, news.ycombinator.com, donanimhaber.com, technopat.net
 
-## Kapatmak neden zor: pause / remove / uninstall akışı
+## Why it's hard to turn off: the pause / remove / uninstall flow
 
-Site eklemek anında olur. Engeli gevşeten her şey (duraklatmak, site çıkarmak, kaldırmak) üç adımdan geçer. Örnek:
+Adding sites is instant. Anything that loosens the block (pausing, removing a site, uninstalling) goes through three steps. Example:
 
-1. **10:00:** `blocker pause 15` çalıştırırsın. Neden duraklattığını yazman istenir (en az 20 karakter). Sebep kısaysa istek açılmaz.
-2. **10:00–10:20:** Bekleme süresi. Bu sırada `blocker confirm` "henüz erken" der ve kalan süreyi gösterir. Fikrin değişirse `blocker cancel` ile isteği bedavaya iptal edebilirsin.
-3. **10:20–10:35:** Onay penceresi. `blocker confirm` yazdığın sebebi sana tekrar gösterir ve 120 karakterlik rastgele bir metin verir. Metni elle yazman lazım: yapıştırma algılanıp reddedilir, yanlış yazarsan tekrar denersin. Boşluklar önemsiz.
-4. **10:35'ten sonra:** Onaylamadıysan istek düşer, baştan başlaman gerekir.
+1. **10:00:** You run `blocker pause 15`. You're asked to write why you're pausing (at least 20 characters). If the reason is too short, no request is opened.
+2. **10:00–10:20:** Cooldown. The terminal stays open and prints the remaining time every 5 minutes (20, 15, 10, 5 min left). You can close the terminal: the request and the timer keep going, `blocker status` shows the remaining time and `blocker wait` brings the countdown back. Changed your mind? `blocker cancel` drops the request for free.
+3. **10:20:** The terminal beeps, says time is up and goes straight to the confirmation. (If you closed it, run `blocker confirm`.) It shows your reason back to you and gives you a random 120-character text. You have to type it by hand: pasting is detected and rejected, and if you make a mistake you can try again. Spaces don't matter.
+4. **After 10:35:** If you haven't confirmed within the 15-minute window, the request is dropped and you have to start over.
 
-Onaydan sonra:
+After confirming:
 
-- `pause`: engel en fazla 30 dk kalkar (varsayılan 15), süre bitince servis kendiliğinden geri koyar.
-- `remove`: site listeden çıkar.
-- `uninstall`: hosts bölümü, servis, ayarlar ve `blocker` komutu silinir.
+- `pause`: the block lifts for at most 30 min (default 15) and the service puts it back on its own when the time is up.
+- `remove`: the site is taken off the list.
+- `uninstall`: the hosts section, the service, the settings and the `blocker` command are removed.
 
-Aynı anda yalnızca bir istek açık olabilir.
+Only one request can be open at a time.
 
-## Bilinen açıklar
+## Known gaps
 
-- **Chrome "Güvenli DNS":** Chrome (ve Firefox) DNS-over-HTTPS kullanıyorsa hosts dosyasını atlayabilir. Kapat: Chrome → Ayarlar → Gizlilik ve güvenlik → Güvenlik → "Güvenli DNS kullan" kapalı.
-- Root yetkisi olan biri servisi `launchctl bootout` ile durdurabilir. Amaç kapatmayı imkânsız değil, zahmetli yapmak.
-- Tarayıcı açık bağlantıları bir süre önbellekte tutabilir. Engel hemen işlemezse sekmeyi kapatıp yeniden aç.
+- **Chrome "Secure DNS":** if Chrome (or Firefox) uses DNS-over-HTTPS, it can bypass the hosts file. Turn it off: Chrome → Settings → Privacy and security → Security → "Use secure DNS".
+- Anyone with root access can stop the service with `launchctl bootout`. The goal is to make turning it off tedious, not impossible.
+- Browsers may keep existing connections cached for a while. If a block doesn't kick in right away, close the tab and reopen it.
 
-## Geliştirme
+## Development
 
 ```bash
 swift build
@@ -93,8 +103,14 @@ swift build
 swift test
 ```
 
-Kod düzeni:
+Layout:
 
-- `Sources/BlockerCore`: alan adı temizleme, hosts dosyası, durum ve onay kuralları (test edilen kısım)
-- `Sources/blocker`: komut satırı ve servis
-- `Tests/BlockerCoreTests`: testler
+- `Sources/BlockerCore`: domain cleanup, hosts file, state, confirmation rules and translations (the tested part)
+- `Sources/blocker`: command line and service
+- `Tests/BlockerCoreTests`: tests
+
+### Adding a language
+
+1. Add a case to `Language` in `Sources/BlockerCore/Localization.swift` with its native name.
+2. Add a `[Key: String]` table for it in `Strings` and register it in `Strings.table`.
+3. Run `swift test`: it fails if any key is missing or a placeholder (`%@`, `%d`, `%1$d`) doesn't match English.
