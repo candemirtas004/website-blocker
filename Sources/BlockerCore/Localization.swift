@@ -40,7 +40,7 @@ public enum Key: String, CaseIterable, Sendable {
     case actionPause, actionRemove, actionUninstall
     case chooseLanguage, languageSet, invalidLanguage
     case presetSocial, presetVideo, presetNews, presetForums
-    case countdown, cooldownDone, minutesLeft
+    case countdown, cooldownDone, minutesLeft, helpHint
 }
 
 public struct Localizer: Sendable {
@@ -146,6 +146,7 @@ enum Strings {
         .countdown: "%@ left until you can confirm (Ctrl+C to leave, the request stays open)",
         .cooldownDone: "Time is up! You can confirm now (within %d min).",
         .minutesLeft: "%d min left until you can confirm.",
+        .helpHint: "New here? Run `blocker help` to see every command.",
     ]
 
     static let tr: [Key: String] = [
@@ -233,6 +234,7 @@ enum Strings {
         .countdown: "Onaylamak için %@ kaldı (Ctrl+C ile çıkabilirsin, istek açık kalır)",
         .cooldownDone: "Süre doldu! Artık onaylayabilirsin (%d dk içinde).",
         .minutesLeft: "Onaylamaya %d dk kaldı.",
+        .helpHint: "Yeni misin? Bütün komutları görmek için `blocker help` yaz.",
     ]
 
     static let de: [Key: String] = [
@@ -320,6 +322,7 @@ enum Strings {
         .countdown: "Noch %@ bis zur Bestätigung (Strg+C zum Verlassen, die Anfrage bleibt offen)",
         .cooldownDone: "Die Zeit ist um! Du kannst jetzt bestätigen (innerhalb von %d Min.).",
         .minutesLeft: "Noch %d Min. bis zur Bestätigung.",
+        .helpHint: "Neu hier? Mit `blocker help` siehst du alle Befehle.",
     ]
 
     static let es: [Key: String] = [
@@ -407,6 +410,7 @@ enum Strings {
         .countdown: "Faltan %@ para poder confirmar (Ctrl+C para salir, la solicitud sigue abierta)",
         .cooldownDone: "¡Se acabó el tiempo! Ya puedes confirmar (dentro de %d min).",
         .minutesLeft: "Faltan %d min para poder confirmar.",
+        .helpHint: "¿Eres nuevo? Escribe `blocker help` para ver todos los comandos.",
     ]
 
     static let fr: [Key: String] = [
@@ -494,6 +498,7 @@ enum Strings {
         .countdown: "Encore %@ avant de pouvoir confirmer (Ctrl+C pour quitter, la demande reste ouverte)",
         .cooldownDone: "C'est l'heure ! Tu peux confirmer maintenant (dans les %d min).",
         .minutesLeft: "Encore %d min avant de pouvoir confirmer.",
+        .helpHint: "Nouveau ? Tape `blocker help` pour voir toutes les commandes.",
     ]
 
     static let pt: [Key: String] = [
@@ -581,6 +586,7 @@ enum Strings {
         .countdown: "Faltam %@ para poder confirmar (Ctrl+C para sair, o pedido continua aberto)",
         .cooldownDone: "O tempo acabou! Você já pode confirmar (dentro de %d min).",
         .minutesLeft: "Faltam %d min para poder confirmar.",
+        .helpHint: "Primeira vez? Digite `blocker help` para ver todos os comandos.",
     ]
 
     static let it: [Key: String] = [
@@ -668,6 +674,7 @@ enum Strings {
         .countdown: "Mancano %@ per poter confermare (Ctrl+C per uscire, la richiesta resta aperta)",
         .cooldownDone: "Tempo scaduto! Ora puoi confermare (entro %d min).",
         .minutesLeft: "Mancano %d min per poter confermare.",
+        .helpHint: "Prima volta? Scrivi `blocker help` per vedere tutti i comandi.",
     ]
 
     static let ru: [Key: String] = [
@@ -755,5 +762,6 @@ enum Strings {
         .countdown: "До подтверждения осталось %@ (Ctrl+C, чтобы выйти, запрос останется открытым)",
         .cooldownDone: "Время вышло! Теперь можно подтвердить (в течение %d мин).",
         .minutesLeft: "До подтверждения осталось %d мин.",
+        .helpHint: "Впервые здесь? Набери `blocker help`, чтобы увидеть все команды.",
     ]
 }

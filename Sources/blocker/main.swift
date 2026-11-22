@@ -298,6 +298,7 @@ func cmdLanguage(_ args: [String]) {
     save(state)
     t = Localizer(language)
     print(t(.languageSet, language.nativeName))
+    print(t(.helpHint))
 }
 
 func launchDaemonPlist() -> String {
@@ -347,6 +348,7 @@ func cmdInstall(_ args: [String]) {
     let status = run("/bin/launchctl", ["bootstrap", "system", Paths.launchDaemonPlist])
     guard status == 0 else { fail(t(.serviceStartFailed, Int(status))) }
     print(t(.installed, Int(daemonInterval)))
+    print("\n" + t(.helpHint))
 }
 
 func uninstallEverything() {
@@ -410,7 +412,7 @@ case "daemon": cmdDaemon()
 case "apply":
     requireRoot()
     applyHosts(StateStore.load().activeDomains())
-case "help", "-h", "--help": printHelp()
+case "help", "-h", "-help", "--help": printHelp()
 default:
     printHelp()
     exit(1)

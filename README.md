@@ -36,7 +36,7 @@ Updating works the same way: pull and run `./scripts/install.sh` again. Your lis
 
 | Command | What it does |
 |---|---|
-| `blocker help` | Shows the command list (`-h`, `--help` or plain `blocker` also work) |
+| `blocker help` | Shows the command list (`-h`, `-help`, `--help` or plain `blocker` also work) |
 | `blocker install` | Installs the service and starts it at boot |
 | `blocker language [code]` | Changes the language (`en`, `tr`, `de`, `es`, `fr`, `pt`, `it`, `ru`) |
 | `blocker add <site> ...` | Adds sites, takes effect immediately |

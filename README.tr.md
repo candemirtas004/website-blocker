@@ -34,7 +34,7 @@ Dili sonra değiştirmek için: `blocker language` (ya da `blocker language tr`)
 
 | Komut | Ne yapar |
 |---|---|
-| `blocker help` | Komut listesini gösterir (`-h`, `--help` ya da sadece `blocker` de olur) |
+| `blocker help` | Komut listesini gösterir (`-h`, `-help`, `--help` ya da sadece `blocker` de olur) |
 | `blocker install` | Servisi kurar ve açılışta başlatır |
 | `blocker language [kod]` | Dili değiştirir (`en`, `tr`, `de`, `es`, `fr`, `pt`, `it`, `ru`) |
 | `blocker add <site> ...` | Site ekler, anında geçerli |
