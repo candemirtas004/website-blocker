@@ -63,9 +63,10 @@ func prompt(_ text: String) -> String {
     return readLine() ?? ""
 }
 
-/// Reads the challenge one keystroke at a time. Pasting arrives as many bytes in a
-/// single read, so it is rejected.
-func readTyped() -> String? {
+/// Reads the challenge one keystroke at a time. Wrong keys beep and are ignored, so a
+/// typo never forces a restart. Pasting arrives as many bytes in a single read, so it
+/// is rejected.
+func readTyped(_ challenge: String) -> String? {
     var original = termios()
     tcgetattr(STDIN_FILENO, &original)
     var raw = original
@@ -86,12 +87,23 @@ func readTyped() -> String? {
             switch byte {
             case 10, 13: return typed
             case 127, 8:
-                if !typed.isEmpty { typed.removeLast(); print("\u{8} \u{8}", terminator: "") }
+                if !typed.isEmpty {
+                    if typed.count % 5 == 0 { print("\u{8}", terminator: "") }
+                    typed.removeLast()
+                    print("\u{8} \u{8}", terminator: "")
+                }
             case 3: return nil
-            case 32...126:
+            case 32: break
+            case 33...126:
                 let ch = Character(UnicodeScalar(byte))
+                guard Challenge.accepts(ch, at: typed.count, of: challenge) else {
+                    print("\u{7}", terminator: "")
+                    break
+                }
                 typed.append(ch)
                 print(String(ch), terminator: "")
+                if typed.count == challenge.count { fflush(stdout); return typed }
+                if typed.count % 5 == 0 { print(" ", terminator: "") }
             default: break
             }
         }
@@ -246,7 +258,7 @@ func cmdConfirm() {
     print(t(.yourReason, pending.reason))
     print(t(.typeChallenge))
     print(Challenge.grouped(pending.challenge) + "\n")
-    guard let typed = readTyped() else { fail(t(.aborted)) }
+    guard let typed = readTyped(pending.challenge) else { fail(t(.aborted)) }
 
     switch state.confirm(typed: typed) {
     case .applied(let action):

@@ -7,7 +7,7 @@ public enum Rules {
     public static let confirmWindow: TimeInterval = 15 * 60
     public static let maxPauseMinutes = 30
     public static let minReasonLength = 20
-    public static let challengeLength = 120
+    public static let challengeLength = 40
     /// While waiting out the cooldown, the remaining time is printed at every multiple of this.
     public static let reminderInterval: TimeInterval = 5 * 60
 
@@ -116,8 +116,8 @@ public enum ConfirmResult: Equatable {
 }
 
 public enum Challenge {
-    // No look-alike characters (0/O, 1/l/I) so the text is typeable, just tedious.
-    static let alphabet = Array("abcdefghjkmnpqrstuvwxyzACDEFGHJKLMNPQRTUVWXY23456789")
+    // Lowercase only (no Shift) and no look-alikes (0/o, 1/l/i) so it is easy to type.
+    static let alphabet = Array("abcdefghjkmnpqrstuvwxyz23456789")
 
     public static func make(length: Int = Rules.challengeLength) -> String {
         String((0..<length).map { _ in alphabet.randomElement()! })
@@ -133,7 +133,14 @@ public enum Challenge {
     }
 
     public static func matches(typed: String, challenge: String) -> Bool {
-        typed.filter { !$0.isWhitespace } == challenge
+        typed.filter { !$0.isWhitespace }.lowercased() == challenge.lowercased()
+    }
+
+    /// Whether `key` is the right next character after `typedCount` correct ones.
+    public static func accepts(_ key: Character, at typedCount: Int, of challenge: String) -> Bool {
+        guard typedCount < challenge.count else { return false }
+        let expected = challenge[challenge.index(challenge.startIndex, offsetBy: typedCount)]
+        return key.lowercased() == expected.lowercased()
     }
 }
 

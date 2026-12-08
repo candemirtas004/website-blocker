@@ -91,7 +91,16 @@ struct FrictionTests {
         let c = Challenge.make()
         #expect(c.count == Rules.challengeLength)
         #expect(Challenge.matches(typed: Challenge.grouped(c), challenge: c))
-        #expect(!(c.contains("0") || c.contains("O") || c.contains("l") || c.contains("1")))
+        #expect(Challenge.matches(typed: c.uppercased(), challenge: c))
+        #expect(c == c.lowercased())
+        #expect(!(c.contains("0") || c.contains("o") || c.contains("l") || c.contains("1")))
+    }
+
+    @Test func testChallengeAcceptsOnlyNextKey() {
+        #expect(Challenge.accepts("a", at: 0, of: "ab3"))
+        #expect(Challenge.accepts("B", at: 1, of: "ab3"))
+        #expect(!Challenge.accepts("x", at: 1, of: "ab3"))
+        #expect(!Challenge.accepts("3", at: 3, of: "ab3"))
     }
 }
 

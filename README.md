@@ -93,7 +93,7 @@ Adding sites is instant. Anything that loosens the block (pausing, removing a si
 
 1. **10:00:** You run `blocker pause 15`. You're asked to write why you're pausing (at least 20 characters). If the reason is too short, no request is opened.
 2. **10:00–10:20:** Cooldown. The terminal stays open and prints the remaining time every 5 minutes (20, 15, 10, 5 min left). You can close the terminal: the request and the timer keep going, `blocker status` shows the remaining time and `blocker wait` brings the countdown back. Changed your mind? `blocker cancel` drops the request for free.
-3. **10:20:** The terminal beeps, says time is up and goes straight to the confirmation. (If you closed it, run `blocker confirm`.) It shows your reason back to you and gives you a random 120-character text. You have to type it by hand: pasting is detected and rejected, and if you make a mistake you can try again. Spaces don't matter.
+3. **10:20:** The terminal beeps, says time is up and goes straight to the confirmation. (If you closed it, run `blocker confirm`.) It shows your reason back to you and gives you a random 40-character text (lowercase letters and digits). You have to type it by hand: pasting is detected and rejected. A wrong key just beeps and is ignored, so a typo never makes you start over. Spaces and case don't matter.
 4. **After 10:35:** If you haven't confirmed within the 15-minute window, the request is dropped and you have to start over.
 
 After confirming:

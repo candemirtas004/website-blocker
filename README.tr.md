@@ -91,7 +91,7 @@ Site eklemek anında olur. Engeli gevşeten her şey (duraklatmak, site çıkarm
 
 1. **10:00:** `blocker pause 15` çalıştırırsın. Neden duraklattığını yazman istenir (en az 20 karakter). Sebep kısaysa istek açılmaz.
 2. **10:00–10:20:** Bekleme süresi. Terminal açık kalır ve her 5 dakikada kalan süreyi yazar (20, 15, 10, 5 dk kaldı). Terminali kapatabilirsin: istek ve süre devam eder, `blocker status` kalan süreyi gösterir, `blocker wait` geri sayımı geri getirir. Fikrin değişirse `blocker cancel` ile isteği bedavaya iptal edebilirsin.
-3. **10:20:** Terminal bip sesi çıkarır, süre doldu der ve doğrudan onaya geçer (kapattıysan `blocker confirm` çalıştır). Yazdığın sebebi sana tekrar gösterir ve 120 karakterlik rastgele bir metin verir. Metni elle yazman lazım: yapıştırma algılanıp reddedilir, yanlış yazarsan tekrar denersin. Boşluklar önemsiz.
+3. **10:20:** Terminal bip sesi çıkarır, süre doldu der ve doğrudan onaya geçer (kapattıysan `blocker confirm` çalıştır). Yazdığın sebebi sana tekrar gösterir ve 40 karakterlik rastgele bir metin verir (küçük harf ve rakam). Metni elle yazman lazım: yapıştırma algılanıp reddedilir. Yanlış tuşa basarsan sadece bip sesi çıkar ve tuş yok sayılır, yani bir hata yüzünden baştan başlaman gerekmez. Boşluk ve büyük/küçük harf önemsiz.
 4. **10:35'ten sonra:** Onaylamadıysan istek düşer, baştan başlaman gerekir.
 
 Onaydan sonra:
