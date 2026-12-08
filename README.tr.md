@@ -16,6 +16,22 @@ English, Türkçe, Deutsch, Español, Français, Português, Italiano ve Рус�
 
 ## Kurulum
 
+### Homebrew
+
+```bash
+brew install candemirtas004/tap/website-blocker
+```
+
+```bash
+sudo blocker install
+```
+
+Homebrew sadece `blocker` komutunu PATH'e koyar. `sudo blocker install` dil sorar, servis için binary'yi `/usr/local/bin`'e kopyalar ve servisi açılışta başlayacak şekilde kurar.
+
+Güncellemek için: `brew upgrade website-blocker`, ardından servisin yeni sürümü kullanması için tekrar `sudo blocker install`. Listen ve ayarların korunur. `brew uninstall` engellemeyi kapatmaz; bunun için `blocker uninstall` kullan.
+
+### Kaynaktan
+
 Gereken tek şey Xcode Command Line Tools (yoksa `xcode-select --install`).
 
 ```bash
@@ -35,6 +51,7 @@ Dili sonra değiştirmek için: `blocker language` (ya da `blocker language tr`)
 | Komut | Ne yapar |
 |---|---|
 | `blocker help` | Komut listesini gösterir (`-h`, `-help`, `--help` ya da sadece `blocker` de olur) |
+| `blocker --version` | Sürümü gösterir |
 | `blocker install` | Servisi kurar ve açılışta başlatır |
 | `blocker language [kod]` | Dili değiştirir (`en`, `tr`, `de`, `es`, `fr`, `pt`, `it`, `ru`) |
 | `blocker add <site> ...` | Site ekler, anında geçerli |

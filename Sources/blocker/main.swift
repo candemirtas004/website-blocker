@@ -413,6 +413,7 @@ case "apply":
     requireRoot()
     applyHosts(StateStore.load().activeDomains())
 case "help", "-h", "-help", "--help": printHelp()
+case "version", "--version", "-v": print("blocker \(blockerVersion)")
 default:
     printHelp()
     exit(1)

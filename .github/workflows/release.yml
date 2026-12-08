@@ -1,0 +1,48 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Test
+        run: swift test
+
+      - name: Build universal binary
+        run: |
+          swift build -c release --arch arm64 --arch x86_64
+          BIN="$(swift build -c release --arch arm64 --arch x86_64 --show-bin-path)/blocker"
+          lipo -info "$BIN"
+          mkdir -p dist
+          cp "$BIN" dist/blocker
+          codesign --force --sign - dist/blocker
+
+      - name: Check version matches tag
+        run: |
+          expected="blocker ${GITHUB_REF_NAME#v}"
+          actual="$(dist/blocker --version)"
+          [ "$actual" = "$expected" ] || { echo "Version mismatch: '$actual' vs tag '$expected'"; exit 1; }
+
+      - name: Package
+        run: |
+          cd dist
+          tar -czf blocker-macos-universal.tar.gz blocker
+          shasum -a 256 blocker-macos-universal.tar.gz > blocker-macos-universal.tar.gz.sha256
+          cat blocker-macos-universal.tar.gz.sha256
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" \
+            dist/blocker-macos-universal.tar.gz \
+            dist/blocker-macos-universal.tar.gz.sha256 \
+            --title "$GITHUB_REF_NAME" --generate-notes

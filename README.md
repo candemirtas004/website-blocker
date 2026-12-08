@@ -16,6 +16,22 @@ Available in English, Türkçe, Deutsch, Español, Français, Português, Italia
 
 ## Install
 
+### Homebrew
+
+```bash
+brew install candemirtas004/tap/website-blocker
+```
+
+```bash
+sudo blocker install
+```
+
+Homebrew only puts the `blocker` command on your PATH. `sudo blocker install` asks which language you want, copies the binary to `/usr/local/bin` for the service and starts the service at boot.
+
+To update: `brew upgrade website-blocker`, then `sudo blocker install` again so the service runs the new version. Your list and settings are kept. `brew uninstall` doesn't stop the blocking; use `blocker uninstall` for that.
+
+### From source
+
 You only need the Xcode Command Line Tools (`xcode-select --install` if you don't have them).
 
 ```bash
@@ -37,6 +53,7 @@ Updating works the same way: pull and run `./scripts/install.sh` again. Your lis
 | Command | What it does |
 |---|---|
 | `blocker help` | Shows the command list (`-h`, `-help`, `--help` or plain `blocker` also work) |
+| `blocker --version` | Prints the version |
 | `blocker install` | Installs the service and starts it at boot |
 | `blocker language [code]` | Changes the language (`en`, `tr`, `de`, `es`, `fr`, `pt`, `it`, `ru`) |
 | `blocker add <site> ...` | Adds sites, takes effect immediately |
